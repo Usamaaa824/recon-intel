@@ -1,0 +1,129 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #07090f;
+  --surface: #0d1117;
+  --surface-2: #111827;
+  --border: #1f2937;
+  --border-bright: #374151;
+  --accent: #f97316;
+  --accent-dim: rgba(249,115,22,0.12);
+  --accent-glow: rgba(249,115,22,0.25);
+  --text: #e2e8f0;
+  --text-muted: #4b5563;
+  --text-dim: #6b7280;
+  --green: #10b981;
+  --green-dim: rgba(16,185,129,0.12);
+  --amber: #f59e0b;
+  --amber-dim: rgba(245,158,11,0.12);
+  --red: #ef4444;
+  --red-dim: rgba(239,68,68,0.1);
+  --blue: #3b82f6;
+  --blue-dim: rgba(59,130,246,0.1);
+  --purple: #8b5cf6;
+  --purple-dim: rgba(139,92,246,0.1);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { background: var(--bg); }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-weight: 300;
+  -webkit-font-smoothing: antialiased;
+  /* Subtle dot grid background */
+  background-image: radial-gradient(circle, #1f2937 1px, transparent 1px);
+  background-size: 28px 28px;
+  min-height: 100vh;
+}
+
+/* Fade overlay so grid fades toward center */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(ellipse 80% 80% at 50% 50%, transparent 30%, var(--bg) 80%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Everything above the bg overlay */
+#root-content {
+  position: relative;
+  z-index: 1;
+}
+
+.font-mono { font-family: 'IBM Plex Mono', monospace; }
+.font-display { font-family: 'Syne', sans-serif; }
+
+/* Pulse animation for running agents */
+@keyframes pulse-ring {
+  0% { box-shadow: 0 0 0 0 var(--accent-glow); }
+  70% { box-shadow: 0 0 0 6px transparent; }
+  100% { box-shadow: 0 0 0 0 transparent; }
+}
+
+@keyframes scan-line {
+  0% { transform: translateY(-100%); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { transform: translateY(400%); opacity: 0; }
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.5s ease forwards;
+}
+
+.animate-fade-in {
+  animation: fade-in 0.4s ease forwards;
+}
+
+.cursor-blink::after {
+  content: '_';
+  animation: blink 1s step-end infinite;
+  color: var(--accent);
+}
+
+/* Agent card running state scanline effect */
+.agent-scanning {
+  position: relative;
+  overflow: hidden;
+}
+
+.agent-scanning::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  animation: scan-line 2s linear infinite;
+}
+
+/* Status dot */
+.dot-pending { background: var(--text-muted); }
+.dot-running { background: var(--amber); animation: pulse-ring 1.5s infinite; border-radius: 50%; }
+.dot-done { background: var(--green); }
+
+/* Scrollbar styling */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border-bright); border-radius: 2px; }

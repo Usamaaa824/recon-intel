@@ -1,0 +1,8 @@
+langgraph>=1.1.7
+langchain-groq
+langchain-core
+python-dotenv
+mcp
+fastapi
+uvicorn
+sse-starlette
